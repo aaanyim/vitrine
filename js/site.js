@@ -112,6 +112,11 @@
       if (n.tagName === "INPUT" || n.tagName === "TEXTAREA") n.placeholder = v;
       else n.textContent = v;
     });
+    // Pages legales dans la langue choisie (pages anglaises generees depuis les memes textes du serveur, V677)
+    document.querySelectorAll("[data-href-en]").forEach(function (n) {
+      if (!n.hasAttribute("data-href-fr")) n.setAttribute("data-href-fr", n.getAttribute("href"));
+      n.setAttribute("href", lang === "en" ? n.getAttribute("data-href-en") : n.getAttribute("data-href-fr"));
+    });
     document.querySelectorAll("[data-t-aria]").forEach(function (n) {
       n.setAttribute("aria-label", T(n.getAttribute("data-t-aria")));
     });

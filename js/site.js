@@ -267,21 +267,85 @@
     n.querySelector(".live-text").textContent = txt;
   }
 
+  // Deux lettres du commerce, comme sa vitrine et la marketplace (« MINAT Shopping » → « MS »)
+  function shopInitials(name) {
+    var words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return "?";
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+  }
+
+  // Photo Cloudinary demandee a la taille montree (jamais l'original de plusieurs Mo)
+  var CLOUDINARY = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.*)$/;
+  function sized(url, w) {
+    var m = typeof url === "string" ? url.match(CLOUDINARY) : null;
+    if (!m || /^[a-z]{1,3}_[^/]+\//.test(m[2])) return url;
+    var px = Math.min(1600, Math.round(w * Math.min(2, window.devicePixelRatio || 1)));
+    return m[1] + "f_auto,q_auto,c_limit,w_" + px + "/" + m[2];
+  }
+
+  function photo(src, cls, w, onFail) {
+    var img = el("img", cls);
+    img.src = sized(src, w);
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (onFail) img.onerror = onFail;
+    return img;
+  }
+
+  // Ce que montre le haut d'une carte (meme ordre que la marketplace, AZ 30/11) : sa photo en entier sur la meme
+  // photo floutee ; sinon ses propres produits (choisis par le serveur) ; sinon son logo ou ses deux lettres, avec
+  // le nom de son activite. Jamais une photo d'inconnus, jamais un cadre vide.
+  function fillPic(pic, s, step) {
+    pic.textContent = "";
+    pic.className = "shop-pic";
+    var mosaic = Array.isArray(s.coverMosaic) ? s.coverMosaic.filter(Boolean).slice(0, 4) : [];
+    if (step < 1 && s.coverImageUrl) {
+      pic.appendChild(photo(s.coverImageUrl, "shop-pic-blur", 120));
+      pic.appendChild(photo(s.coverImageUrl, "shop-pic-full", 420, function () { fillPic(pic, s, 1); }));
+      return;
+    }
+    if (step < 2 && mosaic.length) {
+      pic.className = "shop-pic shop-mosaic shop-mosaic-" + mosaic.length;
+      var left = mosaic.length;
+      mosaic.forEach(function (src, i) {
+        pic.appendChild(photo(src, i === 0 ? "shop-tile shop-tile-first" : "shop-tile", i === 0 && mosaic.length === 3 ? 420 : 240, function () {
+          this.remove();
+          left -= 1;
+          if (left <= 0) fillPic(pic, s, 2);
+        }));
+      });
+      return;
+    }
+    pic.className = "shop-pic shop-id";
+    var badge = el("span", "shop-id-badge");
+    if (step < 3 && s.logoUrl) {
+      badge.appendChild(photo(s.logoUrl, "", 80, function () { fillPic(pic, s, 3); }));
+    } else {
+      badge.textContent = shopInitials(s.name);
+    }
+    pic.appendChild(badge);
+    var activity = String(s.sector || "").split("/")[0].trim();
+    if (activity) pic.appendChild(el("span", "shop-id-label", activity));
+  }
+
   function shopCard(s, compact) {
     var a = el("a", compact ? "pshop" : "shop reveal");
     a.href = APP + "/" + encodeURIComponent(s.slug);
     a.target = "_blank";
     a.rel = "noopener";
     var pic = el("span", compact ? "pshop-pic" : "shop-pic");
-    if (s.coverImageUrl || s.logoUrl) {
-      var img = el("img");
-      img.src = s.coverImageUrl || s.logoUrl;
-      img.alt = "";
-      img.loading = "lazy";
-      img.onerror = function () { img.remove(); pic.textContent = (s.name || "?").charAt(0).toUpperCase(); };
-      pic.appendChild(img);
+    if (compact) {
+      // Petite vignette du telephone : sa photo, sinon un de ses produits, sinon son logo, sinon ses deux lettres
+      var thumb = s.coverImageUrl || (Array.isArray(s.coverMosaic) && s.coverMosaic[0]) || s.logoUrl;
+      if (thumb) {
+        pic.appendChild(photo(thumb, "", 52, function () { pic.textContent = shopInitials(s.name); }));
+      } else {
+        pic.textContent = shopInitials(s.name);
+      }
     } else {
-      pic.textContent = (s.name || "?").charAt(0).toUpperCase();
+      fillPic(pic, s, 0);
     }
     a.appendChild(pic);
     var info = el("span", compact ? "pshop-info" : "shop-info");

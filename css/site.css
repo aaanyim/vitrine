@@ -65,7 +65,7 @@ p { margin: 0; }
 .topbar.scrolled { background: rgba(7, 46, 35, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
 .topbar-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
-.logo svg { height: 24px; width: auto; }
+.logo svg { height: 28px; width: auto; }
 .menu { display: flex; align-items: center; gap: 24px; }
 .menu a.nav-link { color: rgba(255, 255, 255, .78); font-weight: 600; font-size: 15px; }
 .menu a.nav-link:hover { color: #fff; }
@@ -108,7 +108,7 @@ p { margin: 0; }
 .phone-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 26px; border-radius: 20px; background: #0B0F0E; z-index: 3; }
 .papp-head { background: linear-gradient(160deg, var(--forest-2), var(--forest)); color: #fff; padding: 46px 16px 18px; }
 .papp-brand { display: flex; align-items: center; gap: 8px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 16px; }
-.papp-brand svg { height: 15px; width: auto; }
+.papp-brand svg { height: 18px; width: auto; }
 .papp-search { margin-top: 14px; display: flex; align-items: center; gap: 8px; background: #fff; color: var(--ink-3); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
 .papp-search svg { width: 16px; height: 16px; color: var(--forest); }
 .papp-body { padding: 14px 12px; display: grid; gap: 10px; }

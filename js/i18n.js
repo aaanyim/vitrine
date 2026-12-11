@@ -207,6 +207,7 @@ var SITE_TEXT = {
         { title: "Accompagnez-les", text: "Vous restez leur contact pour les premiers pas." }
       ],
       share: "En retour : une part de ce que vos commerces rapportent vraiment à AAANYIM, fixée par écrit.",
+      cta: "Je veux devenir collaborateur",
       name: "Nom complet", city: "Ville", country: "Pays", countries: ["Togo", "Cameroun"],
       phone: "Téléphone (WhatsApp)", why: "Pourquoi voulez-vous nous rejoindre ?",
       submit: "Envoyer", success: "Merci ! Votre demande est bien partie.",
@@ -216,6 +217,7 @@ var SITE_TEXT = {
       badge: "Contact",
       title: "On vous rappelle en moins de 24 h",
       sub: "Dites-nous ce que vous faites, on vous montre comment AAANYIM peut vous aider.",
+      who: "Vous êtes", whoShop: "J'ai un commerce", whoCollab: "Je veux devenir collaborateur",
       name: "Nom complet", email: "E-mail", phone: "Téléphone (WhatsApp)", company: "Nom de votre commerce", sector: "Votre activité",
       sectors: ["Commerce", "Production", "Services", "Distribution", "Restauration", "Santé", "Autre"],
       message: "Votre besoin", submit: "Envoyer", success: "Merci ! On vous contacte dans les 24 h.",
@@ -436,6 +438,7 @@ var SITE_TEXT = {
         { title: "Support them", text: "You stay their contact for the first steps." }
       ],
       share: "In return: a share of what your shops really bring to AAANYIM, set in writing.",
+      cta: "I want to become a partner",
       name: "Full name", city: "City", country: "Country", countries: ["Togo", "Cameroon"],
       phone: "Phone (WhatsApp)", why: "Why do you want to join us?",
       submit: "Send", success: "Thank you! Your request has been sent.",
@@ -445,6 +448,7 @@ var SITE_TEXT = {
       badge: "Contact",
       title: "We call you back within 24 h",
       sub: "Tell us what you do, we'll show you how AAANYIM can help.",
+      who: "You are", whoShop: "I have a business", whoCollab: "I want to become a partner",
       name: "Full name", email: "Email", phone: "Phone (WhatsApp)", company: "Your business name", sector: "Your activity",
       sectors: ["Retail", "Production", "Services", "Distribution", "Restaurant", "Health", "Other"],
       message: "What you need", submit: "Send", success: "Thank you! We'll contact you within 24 h.",

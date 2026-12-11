@@ -615,6 +615,31 @@
     });
   }
 
+  // Un seul formulaire (AZ 11/12) : « Vous etes » choisit les champs du commerce ou ceux du futur collaborateur ;
+  // « Je veux devenir collaborateur » de la partie Rejoindre AAANYIM le choisit d'avance.
+  function wireWho() {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    var collabRadio = form.querySelector('input[name="type"][value="Collaborateur"]');
+    function apply() {
+      var collab = collabRadio.checked;
+      form.querySelectorAll("[data-for]").forEach(function (el) {
+        var on = el.getAttribute("data-for") === (collab ? "collab" : "shop");
+        el.hidden = !on;
+        el.querySelectorAll("input, select, textarea").forEach(function (i) { i.disabled = !on; });
+      });
+      document.getElementById("f-email").required = !collab;
+      document.getElementById("c-city").required = collab;
+      document.getElementById("f-subject").value = collab ? "Collaborateur" : "Contact";
+    }
+    form.querySelectorAll('input[name="type"]').forEach(function (r) { r.addEventListener("change", apply); });
+    document.querySelectorAll('[data-choose="collab"]').forEach(function (a) {
+      a.addEventListener("click", function () { collabRadio.checked = true; apply(); });
+    });
+    form.addEventListener("reset", function () { setTimeout(apply, 0); });
+    apply();
+  }
+
   // Numero d'un badge (« AG-0001 », « ag 12 », « 12 ») ; null si ce n'en est pas un
   function badgeNumber(raw) {
     var m = String(raw || "").trim().match(/^(?:AG[-\s]?)?(\d{1,5})$/i);
@@ -647,11 +672,12 @@
     wireNav();
     wireInstall();
     wireForm("contact-form", "form-success", function (d) {
+      if (d.get("type") === "Collaborateur") {
+        return "Collaborateur — " + (d.get("name") || "") + " — " + (d.get("city") || "") + ", " + (d.get("country") || "") + "\n" + (d.get("message") || "");
+      }
       return (d.get("name") || "") + " — " + (d.get("company") || "") + "\n" + (d.get("message") || "");
     });
-    wireForm("collab-form", "collab-success", function (d) {
-      return "Collaborateur — " + (d.get("name") || "") + " — " + (d.get("city") || "") + ", " + (d.get("country") || "") + "\n" + (d.get("message") || "");
-    });
+    wireWho();
     wireAgent();
     renderAll();
     // Pays du collaborateur : celui du telephone quand on le sait (le Togo est le premier de la liste)

@@ -345,7 +345,7 @@
     </div>
   </section>
 
-  <!-- Devenir collaborateur : meme envoi que le contact (Formspree), sujet « Collaborateur » ; aucun pourcentage ecrit -->
+  <!-- Devenir collaborateur : on choisit « Je veux devenir collaborateur » dans le formulaire de contact (sujet « Collaborateur ») ; aucun pourcentage ecrit -->
   <section class="section white" id="collaborateur">
     <div class="wrap">
       <div class="head">
@@ -353,23 +353,11 @@
         <h2 data-t="collab.title">Devenir collaborateur</h2>
         <p data-t="collab.sub">Vous connaissez les commerces de votre ville ? Aidez-les à travailler avec AAANYIM.</p>
       </div>
-      <div class="contact-grid">
-        <div>
-          <ol class="steps steps-raised" id="collab-steps"></ol>
-          <p class="share-box" data-t="collab.share"></p>
-        </div>
-        <form class="form" id="collab-form">
-          <input type="hidden" name="_subject" value="Collaborateur">
-          <input type="hidden" name="type" value="Collaborateur">
-          <div class="field"><label for="c-name" data-t="collab.name">Nom complet</label><input id="c-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="c-phone" data-t="collab.phone">Téléphone (WhatsApp)</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
-          <div class="field"><label for="c-city" data-t="collab.city">Ville</label><input id="c-city" name="city" required autocomplete="address-level2"></div>
-          <div class="field"><label for="c-country" data-t="collab.country">Pays</label><select id="c-country" name="country"></select></div>
-          <div class="field full"><label for="c-why" data-t="collab.why">Pourquoi voulez-vous nous rejoindre ?</label><textarea id="c-why" name="message" required></textarea></div>
-          <div class="full"><button type="submit" class="btn btn-dark" style="width:100%" data-t="collab.submit">Envoyer</button></div>
-          <p class="form-notice full"><span data-t="collab.notice">Ces informations servent seulement à vous répondre.</span> <a href="/confidentialite.html" data-href-en="/privacy.html" data-t="contact.privacy">Confidentialité</a></p>
-          <p class="form-ok full" id="collab-success" hidden data-t="collab.success">Merci ! Votre demande est bien partie.</p>
-        </form>
+      <!-- Un seul formulaire sur la page (AZ 11/12 : « le formulaire de contact est duplique ») : celui du contact, ou l'on choisit « Je veux devenir collaborateur » -->
+      <div class="collab-body">
+        <ol class="steps steps-raised" id="collab-steps"></ol>
+        <p class="share-box" data-t="collab.share"></p>
+        <p class="collab-cta"><a href="#contact" class="btn btn-dark" data-choose="collab" data-t="collab.cta">Je veux devenir collaborateur</a></p>
       </div>
     </div>
   </section>
@@ -384,12 +372,20 @@
       </div>
       <div class="contact-grid">
         <form class="form" id="contact-form">
+          <input type="hidden" name="_subject" id="f-subject" value="Contact">
+          <fieldset class="who full">
+            <legend data-t="contact.who">Vous êtes</legend>
+            <label class="who-opt"><input type="radio" name="type" value="Commerce" checked><span data-t="contact.whoShop">J'ai un commerce</span></label>
+            <label class="who-opt"><input type="radio" name="type" value="Collaborateur"><span data-t="contact.whoCollab">Je veux devenir collaborateur</span></label>
+          </fieldset>
           <div class="field"><label for="f-name" data-t="contact.name">Nom complet</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div class="field"><label for="f-phone" data-t="contact.phone">Téléphone (WhatsApp)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field"><label for="f-email" data-t="contact.email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="f-company" data-t="contact.company">Nom de votre commerce</label><input id="f-company" name="company" autocomplete="organization"></div>
-          <div class="field full"><label for="sector-select" data-t="contact.sector">Votre activité</label><select id="sector-select" name="sector"></select></div>
-          <div class="field full"><label for="f-message" data-t="contact.message">Votre besoin</label><textarea id="f-message" name="message" required></textarea></div>
+          <div class="field" data-for="shop"><label for="f-company" data-t="contact.company">Nom de votre commerce</label><input id="f-company" name="company" autocomplete="organization"></div>
+          <div class="field" data-for="collab" hidden><label for="c-city" data-t="collab.city">Ville</label><input id="c-city" name="city" autocomplete="address-level2"></div>
+          <div class="field full" data-for="shop"><label for="sector-select" data-t="contact.sector">Votre activité</label><select id="sector-select" name="sector"></select></div>
+          <div class="field full" data-for="collab" hidden><label for="c-country" data-t="collab.country">Pays</label><select id="c-country" name="country"></select></div>
+          <div class="field full"><label for="f-message"><span data-for="shop" data-t="contact.message">Votre besoin</span><span data-for="collab" hidden data-t="collab.why">Pourquoi voulez-vous nous rejoindre ?</span></label><textarea id="f-message" name="message" required></textarea></div>
           <div class="full"><button type="submit" class="btn btn-dark" style="width:100%" data-t="contact.submit">Envoyer</button></div>
           <p class="form-notice full"><span data-t="contact.notice">Ces informations servent seulement à vous rappeler.</span> <a href="/confidentialite.html" data-href-en="/privacy.html" data-t="contact.privacy">Confidentialité</a></p>
           <p class="form-ok full" id="form-success" hidden data-t="contact.success">Merci ! On vous contacte dans les 24 h.</p>

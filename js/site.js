@@ -113,7 +113,8 @@
     if (md) md.setAttribute("content", T("meta.description"));
     document.querySelectorAll("[data-t]").forEach(function (n) {
       var v = T(n.getAttribute("data-t"));
-      if (typeof v !== "string") return;
+      // Texte absent (ancienne copie de i18n.js gardee par le navigateur) : on garde celui de la page, jamais un vide
+      if (typeof v !== "string" || v === "") return;
       if (n.tagName === "INPUT" || n.tagName === "TEXTAREA") n.placeholder = v;
       else n.textContent = v;
     });

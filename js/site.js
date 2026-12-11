@@ -47,7 +47,9 @@
 
   // Texte avec *gras* et retours a la ligne (messages de l'assistant), sans HTML injecte
   function rich(node, text) {
-    String(text).split("\n").forEach(function (line, i) {
+    // Un montant ne se coupe jamais en fin de ligne (« 6 000 FCFA ») : espaces insecables
+    var keep = String(text).replace(/(\d) (?=\d{3}\b)/g, "$1 ").replace(/(\d) FCFA/g, "$1 FCFA");
+    keep.split("\n").forEach(function (line, i) {
       if (i) node.appendChild(document.createElement("br"));
       line.split(/\*([^*]+)\*/).forEach(function (part, j) {
         if (!part) return;
@@ -72,7 +74,10 @@
     box: '<path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
     team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',
     sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
-    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"/>'
+    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"/>',
+    wifiOff: '<path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M22 8.8A15 15 0 0 0 11 4.9"/><path d="M12 20h.01"/>',
+    tag: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>'
   };
 
   function icon(name) {
@@ -183,11 +188,11 @@
     });
   }
 
-  function renderChats() {
-    var c = document.getElementById("chats");
+  function renderChats(id, chats) {
+    var c = document.getElementById(id);
     if (!c) return;
     c.textContent = "";
-    T("whatsapp.chats").forEach(function (ch) {
+    chats.forEach(function (ch) {
       var card = el("article", "chat reveal");
       var head = el("div", "chat-head");
       head.appendChild(el("span", "chat-tag", T("whatsapp.example")));
@@ -197,6 +202,14 @@
       ch.msgs.forEach(function (m) {
         var mine = m.me != null;
         var b = el("div", "bubble " + (mine ? "me" : "bot"));
+        // Message vocal : un micro et le mot « Vocal », puis ce qui a ete dit
+        if (m.voice) {
+          var tag = el("span", "voice-tag");
+          tag.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS.mic + "</svg>";
+          tag.appendChild(document.createTextNode(T("daily.voiceTag")));
+          b.appendChild(tag);
+          b.appendChild(document.createElement("br"));
+        }
         rich(b, mine ? m.me : m.bot);
         body.appendChild(b);
         if (m.btn) {
@@ -238,23 +251,38 @@
     });
   }
 
-  function renderSectors() {
-    var sel = document.getElementById("sector-select");
+  function renderSelect(id, list) {
+    var sel = document.getElementById(id);
     if (!sel) return;
+    var kept = sel.selectedIndex;
     sel.textContent = "";
-    T("contact.sectors").forEach(function (s) { var o = el("option", null, s); o.value = s; sel.appendChild(o); });
+    list.forEach(function (s) { var o = el("option", null, s); o.value = s; sel.appendChild(o); });
+    if (kept > 0 && kept < list.length) sel.selectedIndex = kept;
+  }
+
+  // Adresse d'entree d'AAANYIM (app /w) : au telephone, l'assistant du pays de la connexion, « Bonjour AAANYIM » deja
+  // ecrit ; ailleurs, la page /w (QR, numeros, choix du pays). Les entrees venues du site y sont comptees.
+  function entryUrl() {
+    return APP + "/w" + (lang === "en" ? "?lang=en" : "");
   }
 
   function renderWhatsAppButtons() {
     var c = document.getElementById("hero-wa");
     if (!c) return;
     c.textContent = "";
+    // Pays connu : un seul bouton, par l'adresse d'entree /w (comptee). Pays inconnu : un bouton par pays, numero
+    // direct (/w choisit l'assistant d'apres la connexion et ne prend pas un pays impose).
     var country = waCountry();
     var list = country ? [country] : ["CM", "TG"];
     list.forEach(function (code) {
       var a = el("a", "btn btn-wa");
-      a.setAttribute("data-wa", code);
-      a.href = "https://wa.me/" + WA[code].num;
+      if (country) {
+        a.href = entryUrl();
+        a.setAttribute("data-entry", "");
+      } else {
+        a.setAttribute("data-wa", code);
+        a.href = "https://wa.me/" + WA[code].num;
+      }
       a.target = "_blank";
       a.rel = "noopener";
       a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>';
@@ -413,10 +441,15 @@
     renderCards("clients-grid", T("clients.cards"));
     renderCards("merchants-grid", T("merchants.cards"));
     renderActivities();
-    renderChats();
+    renderChats("chats", T("whatsapp.chats"));
+    renderChats("voice-chat", [{ label: T("daily.chatLabel"), msgs: T("daily.chat") }]);
+    renderCards("daily-cards", T("daily.cards"));
+    renderSteps("agent-steps", T("agent.steps"));
+    renderSteps("collab-steps", T("collab.steps"));
     renderServices();
     renderFaq();
-    renderSectors();
+    renderSelect("sector-select", T("contact.sectors"));
+    renderSelect("c-country", T("collab.countries"));
     renderWhatsAppButtons();
     renderLiveLine();
     renderPhone();
@@ -544,22 +577,29 @@
         renderAll();
       });
     });
-    // wa.me : meme onglet sur telephone (WhatsApp s'ouvre), nouvel onglet sur ordinateur
+    // wa.me et /w : meme onglet sur telephone (WhatsApp s'ouvre), nouvel onglet sur ordinateur
     var mobile = platform() !== "desktop";
     document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+      var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[data-entry]');
       if (a && mobile) { e.preventDefault(); window.location.href = a.href; }
     });
   }
 
-  function wireForm() {
-    var form = document.getElementById("contact-form");
+  function openWhatsApp(url) {
+    if (platform() !== "desktop") window.location.href = url;
+    else window.open(url, "_blank", "noopener");
+  }
+
+  // Contact et collaborateur : le meme envoi (Formspree). Pas parti = WhatsApp avec le message deja ecrit,
+  // jamais « envoye » a tort.
+  function wireForm(formId, okId, fallbackText) {
+    var form = document.getElementById(formId);
     if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var data = new FormData(form);
       var btn = form.querySelector("button[type=submit]");
-      var ok = document.getElementById("form-success");
+      var ok = document.getElementById(okId);
       btn.disabled = true;
       fetch("https://formspree.io/f/mqenjvkv", { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) {
@@ -569,11 +609,36 @@
           setTimeout(function () { ok.hidden = true; }, 6000);
         })
         .catch(function () {
-          // Le formulaire n'est pas parti : on ouvre WhatsApp avec le message deja ecrit (jamais « envoye » a tort)
-          var text = (data.get("name") || "") + " — " + (data.get("company") || "") + "\n" + (data.get("message") || "");
-          window.location.href = "https://wa.me/" + WA.CM.num + "?text=" + encodeURIComponent(text);
+          window.location.href = "https://wa.me/" + WA.CM.num + "?text=" + encodeURIComponent(fallbackText(data));
         })
         .then(function () { btn.disabled = false; });
+    });
+  }
+
+  // Numero d'un badge (« AG-0001 », « ag 12 », « 12 ») ; null si ce n'en est pas un
+  function badgeNumber(raw) {
+    var m = String(raw || "").trim().match(/^(?:AG[-\s]?)?(\d{1,5})$/i);
+    if (!m || Number(m[1]) === 0) return null;
+    var n = m[1].length < 4 ? ("0000" + m[1]).slice(-4) : m[1];
+    return "AG-" + n;
+  }
+
+  // Verifier un agent par son numero : l'assistant WhatsApp le lit (« Vérifier agent AG-0001 »). La page
+  // /verify/agent/{code} de l'application ne prend que le code du QR (10 signes, jamais imprime) : un numero y
+  // serait dit « introuvable », comme un faux agent.
+  function wireAgent() {
+    var form = document.getElementById("agent-form");
+    if (!form) return;
+    var input = document.getElementById("f-badge");
+    var err = document.getElementById("agent-error");
+    input.addEventListener("input", function () { err.hidden = true; input.removeAttribute("aria-invalid"); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = badgeNumber(input.value);
+      if (!n) { err.hidden = false; input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+      input.value = n;
+      var num = WA[waCountry() || "CM"].num;
+      openWhatsApp("https://wa.me/" + num + "?text=" + encodeURIComponent(fill(T("agent.message"), { n: n })));
     });
   }
 
@@ -581,8 +646,17 @@
     lang = readLang();
     wireNav();
     wireInstall();
-    wireForm();
+    wireForm("contact-form", "form-success", function (d) {
+      return (d.get("name") || "") + " — " + (d.get("company") || "") + "\n" + (d.get("message") || "");
+    });
+    wireForm("collab-form", "collab-success", function (d) {
+      return "Collaborateur — " + (d.get("name") || "") + " — " + (d.get("city") || "") + ", " + (d.get("country") || "") + "\n" + (d.get("message") || "");
+    });
+    wireAgent();
     renderAll();
+    // Pays du collaborateur : celui du telephone quand on le sait (le Togo est le premier de la liste)
+    var cs = document.getElementById("c-country");
+    if (cs && waCountry() === "CM") cs.selectedIndex = 1;
     loadLive();
     document.documentElement.classList.add("js");
   }

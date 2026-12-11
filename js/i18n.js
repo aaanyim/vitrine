@@ -82,6 +82,27 @@ var SITE_TEXT = {
       create: "Créer mon commerce",
       activities: "Boutique, restaurant, salon, garage, laboratoire, école, hôtel… plus de cent activités."
     },
+    daily: {
+      badge: "Au comptoir",
+      title: "Moins à taper, rien de perdu",
+      sub: "Ce que vous dites, ce qu'on vous doit, ce que vous vendez sans réseau.",
+      voiceTitle: "Dites-le, c'est noté",
+      voiceText: "Dites en vocal ce que vous avez vendu. AAANYIM répond par un récapitulatif : corrigez si besoin, puis touchez Oui. Rien n'est enregistré avant « Oui ».",
+      chatLabel: "Vente dite en vocal",
+      voiceTag: "Vocal",
+      chat: [
+        { me: "« J'ai vendu 3 casiers en Mobile Money »", voice: true },
+        { bot: "*Vente · Mobile Money*\n• 3 Casier de boissons × 6 000 FCFA = 18 000 FCFA\nTotal : 18 000 FCFA\n\nTout est juste ? Rien n'est noté avant « Oui ».", btn: ["Oui", "Modifier", "Annuler"] },
+        { me: "Oui" },
+        { bot: "Vente notée : 18 000 FCFA (Mobile Money)." }
+      ],
+      note: "Exemple : les messages de l'assistant sont ceux qu'il envoie vraiment ; le produit et les montants sont inventés.",
+      cards: [
+        { icon: "wallet", title: "Le crédit, en plusieurs fois", text: "Votre client paie quand il peut. Chaque versement est noté, et il le reçoit sur WhatsApp avec ce qui reste." },
+        { icon: "wifiOff", title: "Sans réseau, la caisse continue", text: "Vos ventes en espèces restent sur le téléphone. Elles partent dès que le réseau revient, jamais deux fois." },
+        { icon: "tag", title: "Prix sur demande", text: "Cachez un prix, produit par produit. Le client demande, vous répondez avec votre prix." }
+      ]
+    },
     activities: {
       badge: "Votre activité",
       title: "AAANYIM parle votre métier",
@@ -112,7 +133,7 @@ var SITE_TEXT = {
       note: "Exemples de conversations : les messages de l'assistant sont ceux qu'il envoie vraiment ; les commerces et les noms sont inventés.",
       chats: [
         { label: "Commander", msgs: [{ me: "Chez Ama" }, { bot: "*Chez Ama vous répond*\nBonjour ! Comment voulez-vous commander ?", btn: ["Commander en 1 min", "Commander ici", "Autre demande"] }] },
-        { label: "Prendre rendez-vous", msgs: [{ bot: "*Rendez-vous · Salon Étoile*\nTresses — 5 000 FCFA\nDemain, 10:00\n*Total 5 000 FCFA*\nÀ payer sur place\n\nJe réserve ?", btn: ["Confirmer", "Autre heure", "Menu"] }, { me: "Confirmer" }, { bot: "C'est réservé. Salon Étoile est prévenu.", btn: ["Itinéraire", "Déplacer", "Menu"] }] },
+        { label: "Prendre rendez-vous", msgs: [{ bot: "*Rendez-vous · Salon Étoile*\nTresses — 5 000 FCFA\nDemain, 10 h\n*Total 5 000 FCFA*\nÀ payer sur place\n\nJe réserve ?", btn: ["Confirmer", "Autre heure", "Menu"] }, { me: "Confirmer" }, { bot: "C'est réservé. Salon Étoile est prévenu.", btn: ["Itinéraire", "Déplacer", "Menu"] }] },
         { label: "Livraison", msgs: [{ bot: "*Chez Ama* — votre commande CMD-4821 est en route 🛵\nKofi arrive.", btn: ["J'ai reçu", "Un problème"] }, { me: "J'ai reçu" }, { bot: "Merci ! Chez Ama est prévenu que vous avez bien reçu votre commande. Bonne journée." }] }
       ]
     },
@@ -159,6 +180,38 @@ var SITE_TEXT = {
         { q: "Mes informations sont-elles protégées ?", a: "Elles servent seulement à vos commandes et à vos rendez-vous. Le détail est dans la page Confidentialité." }
       ]
     },
+    agent: {
+      badge: "Sécurité",
+      title: "Vérifier un agent AAANYIM",
+      sub: "Un agent AAANYIM porte un badge avec sa photo et un QR code. Vérifiez-le avant de l'écouter.",
+      steps: [
+        { title: "Scannez le QR du badge", text: "La page d'AAANYIM s'ouvre avec sa photo et son nom." },
+        { title: "Comparez la photo", text: "C'est bien la personne devant vous ?" },
+        { title: "Faites confirmer en direct", text: "AAANYIM envoie un code sur son WhatsApp : il vous le lit, vous le saisissez." }
+      ],
+      warn: "Un agent ne vous demande jamais d'argent ni de code. Ne donnez jamais ni l'un ni l'autre.",
+      formTitle: "Pas de QR ? Écrivez son numéro",
+      label: "Numéro du badge (AG-0001)",
+      submit: "Vérifier",
+      hint: "La vérification s'ouvre sur WhatsApp, avec l'assistant AAANYIM.",
+      invalid: "Écrivez le numéro tel qu'il est sur le badge, par exemple AG-0001.",
+      message: "Vérifier agent {n}"
+    },
+    collab: {
+      badge: "Rejoindre AAANYIM",
+      title: "Devenir collaborateur",
+      sub: "Vous connaissez les commerces de votre ville ? Aidez-les à travailler avec AAANYIM.",
+      steps: [
+        { title: "Trouvez des commerces", text: "Ceux de votre quartier, de votre ville." },
+        { title: "Inscrivez-les", text: "Vous ouvrez leur commerce avec eux, sur leur téléphone." },
+        { title: "Accompagnez-les", text: "Vous restez leur contact pour les premiers pas." }
+      ],
+      share: "En retour : une part de ce que vos commerces rapportent vraiment à AAANYIM, fixée par écrit.",
+      name: "Nom complet", city: "Ville", country: "Pays", countries: ["Togo", "Cameroun"],
+      phone: "Téléphone (WhatsApp)", why: "Pourquoi voulez-vous nous rejoindre ?",
+      submit: "Envoyer", success: "Merci ! Votre demande est bien partie.",
+      notice: "Ces informations servent seulement à vous répondre. Elles nous parviennent par Formspree (États-Unis)."
+    },
     contact: {
       badge: "Contact",
       title: "On vous rappelle en moins de 24 h",
@@ -173,6 +226,7 @@ var SITE_TEXT = {
     footer: {
       tagline: "Construit au Togo et au Cameroun pour les commerces et leurs clients.",
       app: "Application", openApp: "Ouvrir AAANYIM", install: "Installer l'app", marketplace: "Les commerces", pricing: "Tarifs", register: "Créer mon commerce",
+      agent: "Vérifier un agent", collab: "Devenir collaborateur",
       order: "Commander", legal: "Légal", privacy: "Confidentialité", terms: "CGU", mentions: "Mentions légales",
       copyright: "© 2026 AAANYIM TOGO SARLU · AAANYIM Cameroon SARL"
     }
@@ -257,6 +311,27 @@ var SITE_TEXT = {
       create: "Create my shop",
       activities: "Shop, restaurant, salon, garage, laboratory, school, hotel… more than a hundred activities."
     },
+    daily: {
+      badge: "At the counter",
+      title: "Less typing, nothing lost",
+      sub: "What you say, what you are owed, what you sell without a network.",
+      voiceTitle: "Say it, it's recorded",
+      voiceText: "Say what you sold in a voice note. AAANYIM answers with a summary: correct it if needed, then tap Yes. Nothing is recorded before “Yes”.",
+      chatLabel: "Sale said in a voice note",
+      voiceTag: "Voice note",
+      chat: [
+        { me: "“I sold 3 crates by Mobile Money”", voice: true },
+        { bot: "*Sale · Mobile Money*\n• 3 Crate of drinks × 6,000 FCFA = 18,000 FCFA\nTotal: 18,000 FCFA\n\nIs everything right? Nothing is recorded before \"Yes\".", btn: ["Yes", "Change", "Cancel"] },
+        { me: "Yes" },
+        { bot: "Sale recorded: 18,000 FCFA (Mobile Money)." }
+      ],
+      note: "Example: the assistant's messages are the ones it really sends; the product and amounts are made up.",
+      cards: [
+        { icon: "wallet", title: "Credit, paid bit by bit", text: "Your customer pays when they can. Each payment is recorded, and they receive it on WhatsApp with what is left." },
+        { icon: "wifiOff", title: "No network, the till keeps going", text: "Your cash sales stay on the phone. They go out as soon as the network is back, never twice." },
+        { icon: "tag", title: "Price on request", text: "Hide a price, product by product. The customer asks, you answer with your price." }
+      ]
+    },
     activities: {
       badge: "Your activity",
       title: "AAANYIM speaks your trade",
@@ -287,7 +362,7 @@ var SITE_TEXT = {
       note: "Sample conversations: the assistant's messages are the ones it really sends; the shops and names are made up.",
       chats: [
         { label: "Ordering", msgs: [{ me: "Chez Ama" }, { bot: "*Chez Ama answers you*\nHello! How would you like to order?", btn: ["Order in 1 min", "Order here", "Other request"] }] },
-        { label: "Booking", msgs: [{ bot: "*Appointment · Salon Étoile*\nBraids — 5,000 FCFA\nTomorrow, 10:00\n*Total 5,000 FCFA*\nTo pay on site\n\nShall I book it?", btn: ["Confirm", "Another time", "Menu"] }, { me: "Confirm" }, { bot: "It's booked. Salon Étoile has been notified.", btn: ["Directions", "Move", "Menu"] }] },
+        { label: "Booking", msgs: [{ bot: "*Appointment · Salon Étoile*\nBraids — 5,000 FCFA\nTomorrow, 10 am\n*Total 5,000 FCFA*\nTo pay on site\n\nShall I book it?", btn: ["Confirm", "Another time", "Menu"] }, { me: "Confirm" }, { bot: "It's booked. Salon Étoile has been notified.", btn: ["Directions", "Move", "Menu"] }] },
         { label: "Delivery", msgs: [{ bot: "*Chez Ama* — your order CMD-4821 is on its way 🛵\nKofi is coming.", btn: ["I received it", "A problem"] }, { me: "I received it" }, { bot: "Thank you! Chez Ama knows you received your order. Have a good day." }] }
       ]
     },
@@ -334,6 +409,38 @@ var SITE_TEXT = {
         { q: "Is my information protected?", a: "It is only used for your orders and appointments. The details are on the Privacy page." }
       ]
     },
+    agent: {
+      badge: "Safety",
+      title: "Check an AAANYIM agent",
+      sub: "An AAANYIM agent wears a badge with their photo and a QR code. Check it before you listen.",
+      steps: [
+        { title: "Scan the badge's QR code", text: "The AAANYIM page opens with their photo and name." },
+        { title: "Compare the photo", text: "Is it really the person in front of you?" },
+        { title: "Have it confirmed live", text: "AAANYIM sends a code to their WhatsApp: they read it to you, you type it in." }
+      ],
+      warn: "An agent never asks you for money or a code. Never give either.",
+      formTitle: "No QR code? Type their number",
+      label: "Badge number (AG-0001)",
+      submit: "Check",
+      hint: "The check opens on WhatsApp, with the AAANYIM assistant.",
+      invalid: "Type the number as it is on the badge, for example AG-0001.",
+      message: "Verify agent {n}"
+    },
+    collab: {
+      badge: "Join AAANYIM",
+      title: "Become a partner",
+      sub: "Do you know the shops in your city? Help them work with AAANYIM.",
+      steps: [
+        { title: "Find shops", text: "In your neighbourhood, in your city." },
+        { title: "Sign them up", text: "You open their shop with them, on their phone." },
+        { title: "Support them", text: "You stay their contact for the first steps." }
+      ],
+      share: "In return: a share of what your shops really bring to AAANYIM, set in writing.",
+      name: "Full name", city: "City", country: "Country", countries: ["Togo", "Cameroon"],
+      phone: "Phone (WhatsApp)", why: "Why do you want to join us?",
+      submit: "Send", success: "Thank you! Your request has been sent.",
+      notice: "This information is only used to answer you. It reaches us through Formspree (United States)."
+    },
     contact: {
       badge: "Contact",
       title: "We call you back within 24 h",
@@ -348,6 +455,7 @@ var SITE_TEXT = {
     footer: {
       tagline: "Built in Togo and Cameroon for shops and their customers.",
       app: "App", openApp: "Open AAANYIM", install: "Install the app", marketplace: "The shops", pricing: "Pricing", register: "Create my shop",
+      agent: "Check an agent", collab: "Become a partner",
       order: "Order", legal: "Legal", privacy: "Privacy", terms: "Terms", mentions: "Legal notice",
       copyright: "© 2026 AAANYIM TOGO SARLU · AAANYIM Cameroon SARL"
     }

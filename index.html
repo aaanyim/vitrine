@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=6">
+  <link rel="stylesheet" href="/css/site.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -228,6 +228,27 @@
     </div>
   </section>
 
+  <!-- Au comptoir : vente dite en vocal, credit en plusieurs fois, sans reseau, prix sur demande (11/12) -->
+  <section class="section white" id="comptoir">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-t="daily.badge">Au comptoir</span>
+        <h2 data-t="daily.title">Moins à taper, rien de perdu</h2>
+        <p data-t="daily.sub">Ce que vous dites, ce qu'on vous doit, ce que vous vendez sans réseau.</p>
+      </div>
+      <div class="daily-grid">
+        <article class="card daily-voice reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></span>
+          <h3 data-t="daily.voiceTitle">Dites-le, c'est noté</h3>
+          <p data-t="daily.voiceText"></p>
+          <div class="chats" id="voice-chat"></div>
+          <p class="chat-note" data-t="daily.note"></p>
+        </article>
+        <div class="grid daily-cards" id="daily-cards"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Activites -->
   <section class="section" id="activites">
     <div class="wrap">
@@ -302,6 +323,59 @@
     </div>
   </section>
 
+  <!-- Verifier un agent : QR du badge (page de l'application) ; par son numero, l'assistant WhatsApp (AgentBadgeChatService) -->
+  <section class="section" id="agent">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-t="agent.badge">Sécurité</span>
+        <h2 data-t="agent.title">Vérifier un agent AAANYIM</h2>
+        <p data-t="agent.sub">Un agent AAANYIM porte un badge avec sa photo et un QR code. Vérifiez-le avant de l'écouter.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <ol class="steps steps-raised" id="agent-steps"></ol>
+          <p class="warn-box" data-t="agent.warn">Un agent ne vous demande jamais d'argent ni de code. Ne donnez jamais ni l'un ni l'autre.</p>
+        </div>
+        <form class="form" id="agent-form" novalidate>
+          <h3 class="full form-title" data-t="agent.formTitle">Pas de QR ? Écrivez son numéro</h3>
+          <div class="field full"><label for="f-badge" data-t="agent.label">Numéro du badge (AG-0001)</label><input id="f-badge" name="badge" placeholder="AG-0001" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="agent-hint"></div>
+          <p class="form-error full" id="agent-error" role="alert" hidden data-t="agent.invalid"></p>
+          <div class="full"><button type="submit" class="btn btn-wa" style="width:100%" data-t="agent.submit">Vérifier</button></div>
+          <p class="form-notice full" id="agent-hint" data-t="agent.hint">La vérification s'ouvre sur WhatsApp, avec l'assistant AAANYIM.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devenir collaborateur : meme envoi que le contact (Formspree), sujet « Collaborateur » ; aucun pourcentage ecrit -->
+  <section class="section white" id="collaborateur">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-t="collab.badge">Rejoindre AAANYIM</span>
+        <h2 data-t="collab.title">Devenir collaborateur</h2>
+        <p data-t="collab.sub">Vous connaissez les commerces de votre ville ? Aidez-les à travailler avec AAANYIM.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <ol class="steps steps-raised" id="collab-steps"></ol>
+          <p class="share-box" data-t="collab.share"></p>
+        </div>
+        <form class="form" id="collab-form">
+          <input type="hidden" name="_subject" value="Collaborateur">
+          <input type="hidden" name="type" value="Collaborateur">
+          <div class="field"><label for="c-name" data-t="collab.name">Nom complet</label><input id="c-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="c-phone" data-t="collab.phone">Téléphone (WhatsApp)</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
+          <div class="field"><label for="c-city" data-t="collab.city">Ville</label><input id="c-city" name="city" required autocomplete="address-level2"></div>
+          <div class="field"><label for="c-country" data-t="collab.country">Pays</label><select id="c-country" name="country"></select></div>
+          <div class="field full"><label for="c-why" data-t="collab.why">Pourquoi voulez-vous nous rejoindre ?</label><textarea id="c-why" name="message" required></textarea></div>
+          <div class="full"><button type="submit" class="btn btn-dark" style="width:100%" data-t="collab.submit">Envoyer</button></div>
+          <p class="form-notice full"><span data-t="collab.notice">Ces informations servent seulement à vous répondre.</span> <a href="/confidentialite.html" data-href-en="/privacy.html" data-t="contact.privacy">Confidentialité</a></p>
+          <p class="form-ok full" id="collab-success" hidden data-t="collab.success">Merci ! Votre demande est bien partie.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section class="section sand" id="contact">
     <div class="wrap">
@@ -352,6 +426,8 @@
         <a data-install href="#installer" data-t="footer.install">Installer l'app</a>
         <a href="https://app.aaanyim.net/register" data-t="footer.register">Créer mon commerce</a>
         <a href="https://app.aaanyim.net/pricing" data-t="footer.pricing">Tarifs</a>
+        <a href="#agent" data-t="footer.agent">Vérifier un agent</a>
+        <a href="#collaborateur" data-t="footer.collab">Devenir collaborateur</a>
       </div>
       <div>
         <h4 data-t="footer.order">Commander</h4>
@@ -383,7 +459,7 @@
 </div>
 
 <script src="/js/config.js"></script>
-<script src="/js/i18n.js?v=5"></script>
-<script src="/js/site.js?v=6"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script src="/js/site.js?v=7"></script>
 </body>
 </html>

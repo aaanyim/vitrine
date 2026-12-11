@@ -176,7 +176,8 @@ section { scroll-margin-top: 80px; }
 .qr img { width: 168px; height: 168px; border-radius: 16px; border: 1px solid var(--line); padding: 6px; background: #fff; flex: none; }
 .qr strong { display: block; font-size: 18px; }
 .qr p { color: var(--ink-2); margin-top: 6px; font-size: 15px; }
-.qr small { display: block; margin-top: 10px; color: var(--ink-3); font-weight: 600; }
+/* L'adresse a taper sous la phrase « Rien ne s'ouvre ? Tapez l'adresse : » (lire un QR, 11/12) */
+.qr small { display: block; margin-top: 4px; color: var(--ink); font-weight: 700; font-size: 16px; }
 .standalone-note { display: none; margin-top: 14px; font-weight: 700; color: var(--forest); }
 .is-standalone .standalone-note { display: block; }
 

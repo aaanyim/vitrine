@@ -1,0 +1,26 @@
+# Pages legales du site regenerees depuis les textes du serveur de production (scripts/legal-pages.mjs).
+# Lancee a la main apres un changement des textes legaux : la machine de GitHub joint le serveur, ce qui
+# n'est pas toujours le cas des machines de travail. Le resultat est ecrit sur la branche lancee.
+name: Pages legales
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/legal-pages.mjs
+      - name: Enregistrer les pages
+        run: |
+          if git diff --quiet; then echo "Pages deja a jour"; exit 0; fi
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add cgu.html terms.html confidentialite.html privacy.html mentions-legales.html legal-notice.html
+          git commit -m "site : pages legales regenerees depuis les textes du serveur"
+          git push

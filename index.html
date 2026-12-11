@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=8">
+  <link rel="stylesheet" href="/css/site.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -375,18 +375,20 @@
           <input type="hidden" name="_subject" id="f-subject" value="Contact">
           <fieldset class="who full">
             <legend data-t="contact.who">Vous êtes</legend>
-            <label class="who-opt"><input type="radio" name="type" value="Commerce" checked><span data-t="contact.whoShop">J'ai un commerce</span></label>
-            <label class="who-opt"><input type="radio" name="type" value="Collaborateur"><span data-t="contact.whoCollab">Je veux devenir collaborateur</span></label>
+            <label class="who-opt is-on"><input type="radio" name="type" value="Commerce" checked><span class="who-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><span data-t="contact.whoShop">J'ai un commerce</span></label>
+            <label class="who-opt"><input type="radio" name="type" value="Collaborateur"><span class="who-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg></span><span data-t="contact.whoCollab">Je veux devenir collaborateur</span></label>
           </fieldset>
+          <p class="who-note full" data-for="shop" data-t="contact.whoShopNote">On vous rappelle pour vous montrer AAANYIM avec votre commerce.</p>
+          <p class="who-note full" data-for="collab" hidden data-t="contact.whoCollabNote">On vous rappelle pour parler de votre ville et de notre façon de travailler ensemble.</p>
+          <div class="field" data-for="shop"><label for="f-company" data-t="contact.company">Nom de votre commerce</label><input id="f-company" name="company" autocomplete="organization"></div>
+          <div class="field" data-for="shop"><label for="sector-select" data-t="contact.sector">Votre activité</label><select id="sector-select" name="sector"></select></div>
+          <div class="field" data-for="collab" hidden><label for="c-city" data-t="collab.city">Ville</label><input id="c-city" name="city" autocomplete="address-level2"></div>
+          <div class="field" data-for="collab" hidden><label for="c-country" data-t="collab.country">Pays</label><select id="c-country" name="country"></select></div>
           <div class="field"><label for="f-name" data-t="contact.name">Nom complet</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div class="field"><label for="f-phone" data-t="contact.phone">Téléphone (WhatsApp)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-email" data-t="contact.email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field" data-for="shop"><label for="f-company" data-t="contact.company">Nom de votre commerce</label><input id="f-company" name="company" autocomplete="organization"></div>
-          <div class="field" data-for="collab" hidden><label for="c-city" data-t="collab.city">Ville</label><input id="c-city" name="city" autocomplete="address-level2"></div>
-          <div class="field full" data-for="shop"><label for="sector-select" data-t="contact.sector">Votre activité</label><select id="sector-select" name="sector"></select></div>
-          <div class="field full" data-for="collab" hidden><label for="c-country" data-t="collab.country">Pays</label><select id="c-country" name="country"></select></div>
+          <div class="field full"><label for="f-email" data-t="contact.email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
           <div class="field full"><label for="f-message"><span data-for="shop" data-t="contact.message">Votre besoin</span><span data-for="collab" hidden data-t="collab.why">Pourquoi voulez-vous nous rejoindre ?</span></label><textarea id="f-message" name="message" required></textarea></div>
-          <div class="full"><button type="submit" class="btn btn-dark" style="width:100%" data-t="contact.submit">Envoyer</button></div>
+          <div class="full"><button type="submit" class="btn btn-dark" style="width:100%"><span data-for="shop" data-t="contact.submit">Envoyer</span><span data-for="collab" hidden data-t="contact.submitCollab">Envoyer ma candidature</span></button></div>
           <p class="form-notice full"><span data-t="contact.notice">Ces informations servent seulement à vous rappeler.</span> <a href="/confidentialite.html" data-href-en="/privacy.html" data-t="contact.privacy">Confidentialité</a></p>
           <p class="form-ok full" id="form-success" hidden data-t="contact.success">Merci ! On vous contacte dans les 24 h.</p>
         </form>
@@ -453,7 +455,7 @@
 </div>
 
 <script src="/js/config.js"></script>
-<script src="/js/i18n.js?v=7"></script>
-<script src="/js/site.js?v=8"></script>
+<script src="/js/i18n.js?v=8"></script>
+<script src="/js/site.js?v=9"></script>
 </body>
 </html>

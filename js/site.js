@@ -624,6 +624,9 @@
     var collabRadio = form.querySelector('input[name="type"][value="Collaborateur"]');
     function apply() {
       var collab = collabRadio.checked;
+      form.querySelectorAll(".who-opt").forEach(function (l) {
+        l.classList.toggle("is-on", l.querySelector("input").checked);
+      });
       form.querySelectorAll("[data-for]").forEach(function (el) {
         var on = el.getAttribute("data-for") === (collab ? "collab" : "shop");
         el.hidden = !on;

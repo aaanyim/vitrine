@@ -5,7 +5,7 @@ var SITE_TEXT = {
   fr: {
     meta: {
       title: "AAANYIM — Les commerces près de chez vous, dans une seule appli",
-      description: "Trouvez, commandez, réservez et suivez chez les commerces près de chez vous, au Togo et au Cameroun. Installez l'application en 3 gestes, ou commandez sur WhatsApp."
+      description: "Trouvez, commandez, réservez et suivez chez les commerces près de chez vous, au Togo et au Cameroun. Aussi : l'assistant WhatsApp app.aaanyim.net/w et l'application app.aaanyim.net."
     },
     nav: { clients: "Clients", merchants: "Commerçants", activities: "Activités", pricing: "Tarifs", install: "Installer l'app", open: "Ouvrir AAANYIM", menu: "Menu" },
     hero: {
@@ -239,7 +239,7 @@ var SITE_TEXT = {
   en: {
     meta: {
       title: "AAANYIM — The shops near you, in one app",
-      description: "Find, order, book and track at shops near you, in Togo and Cameroon. Install the app in 3 steps, or order on WhatsApp."
+      description: "Find, order, book and track at shops near you, in Togo and Cameroon. Also: the WhatsApp assistant at app.aaanyim.net/w and the app at app.aaanyim.net."
     },
     nav: { clients: "Customers", merchants: "Merchants", activities: "Activities", pricing: "Pricing", install: "Install the app", open: "Open AAANYIM", menu: "Menu" },
     hero: {

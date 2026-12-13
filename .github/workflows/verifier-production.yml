@@ -1,0 +1,20 @@
+name: Verifier la production
+# Lecture seule des adresses publiques de la production (aucun secret, aucune ecriture).
+on:
+  workflow_dispatch:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Adresses publiques
+        run: |
+          set +e
+          A=https://api.aaanyim.net/api/v1
+          echo "== /public/w (fr)"; curl -s -m 20 "$A/public/w?lang=fr" | python3 -c "import sys,json; d=json.load(sys.stdin).get('data',{}); print('preview:', d.get('preview')); print('ways:', d.get('ways')); print('pays:', [c.get('name') for c in d.get('countries',[])][:20])"
+          echo "== share.png"; curl -s -m 20 -o /tmp/s.png -w "%{http_code} %{content_type} %{size_download}\n" "$A/public/w/share.png?lang=fr"
+          echo "== /public/services (sans lieu)"; curl -s -m 20 "$A/public/services?lang=fr" | python3 -c "import sys,json; d=json.load(sys.stdin).get('data',{}); print([f.get('code') for f in d.get('functions',[])])"
+          echo "== app version.json"; curl -s -m 20 https://app.aaanyim.net/version.json; echo
+          echo "== app /w (balises)"; curl -s -m 20 -A "WhatsApp/2.23" https://app.aaanyim.net/w | grep -oE '<meta (property|name)="(og:description|og:image|description)"[^>]*>' | head -4
+          echo "== app / (balises)"; curl -s -m 20 https://app.aaanyim.net/ | grep -oE '<meta (property|name)="(og:description|description)"[^>]*>|aaanyim-blank-net' | head -4
+          echo "== site"; curl -s -m 20 https://www.aaanyim.net/ | grep -oE '<meta (property|name)="(og:description|description)"[^>]*>' | head -2

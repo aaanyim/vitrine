@@ -1,7 +1,21 @@
 name: Verifier la production
 # Lecture seule des adresses publiques de la production (aucun secret, aucune ecriture).
+# Liens et QR (AZ 17/12, 11 h 13 : « tous les liens, tous les QR codes marchent ») : job « liens », une ligne par
+# sorte de lien de docs/liens-et-qr.json (depot de l'application) ; un QR est lu dans l'image servie par le serveur.
+# Tout nouveau lien ou QR entre dans docs/liens-et-qr.json, docs/liens-et-qr.md et scripts/verifier-liens.mjs.
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        description: "Adresse de l'application (production par defaut ; dev : https://dev.app.aaanyim.net)"
+        required: false
+        default: "https://app.aaanyim.net"
+      api:
+        description: "Adresse du serveur (production par defaut ; dev : https://dev.api.aaanyim.net/api/v1)"
+        required: false
+        default: "https://api.aaanyim.net/api/v1"
+permissions:
+  contents: read
 jobs:
   verifier:
     runs-on: ubuntu-latest
@@ -21,3 +35,24 @@ jobs:
           echo "== app /w (balises)"; curl -s -m 20 -A "WhatsApp/2.23" https://app.aaanyim.net/w | grep -oE '<meta (property|name)="(og:description|og:image|description)"[^>]*>' | head -4
           echo "== app / (balises)"; curl -s -m 20 https://app.aaanyim.net/ | grep -oE '<meta (property|name)="(og:description|description)"[^>]*>|aaanyim-blank-net' | head -4
           echo "== site"; curl -s -m 20 https://www.aaanyim.net/ | grep -oE '<meta (property|name)="(og:description|description)"[^>]*>' | head -2
+  liens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outils (navigateur, lecture des QR)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.52.0
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet opencv-python-headless==4.10.0.84 pypdfium2==4.30.0
+      - name: Liens et QR
+        env:
+          APP: ${{ inputs.app || 'https://app.aaanyim.net' }}
+          API: ${{ inputs.api || 'https://api.aaanyim.net/api/v1' }}
+        run: node scripts/verifier-liens.mjs

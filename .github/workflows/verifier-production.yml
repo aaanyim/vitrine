@@ -36,7 +36,8 @@ jobs:
           echo "== app / (balises)"; curl -s -m 20 https://app.aaanyim.net/ | grep -oE '<meta (property|name)="(og:description|description)"[^>]*>|aaanyim-blank-net' | head -4
           echo "== site"; curl -s -m 20 https://www.aaanyim.net/ | grep -oE '<meta (property|name)="(og:description|description)"[^>]*>' | head -2
   liens:
-    runs-on: ubuntu-latest
+    # Playwright 1.52 (celui de l'application) ne connait pas encore Ubuntu 26.04 (ubuntu-latest du 17/12)
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

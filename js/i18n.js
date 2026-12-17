@@ -211,7 +211,7 @@ var SITE_TEXT = {
       name: "Nom complet", city: "Ville", country: "Pays", countries: ["Togo", "Cameroun"],
       phone: "Téléphone (WhatsApp)", why: "Pourquoi voulez-vous nous rejoindre ?",
       submit: "Envoyer", success: "Merci ! Votre demande est bien partie.",
-      notice: "Ces informations servent seulement à vous répondre. Elles nous parviennent par Formspree (États-Unis)."
+      notice: "Ces informations servent seulement à vous répondre. Elles arrivent chez AAANYIM (en secours seulement, par Formspree, aux États-Unis)."
     },
     contact: {
       badge: "Contact",
@@ -224,7 +224,8 @@ var SITE_TEXT = {
       name: "Nom complet", email: "E-mail", phone: "Téléphone (WhatsApp)", company: "Nom de votre commerce", sector: "Votre activité",
       sectors: ["Commerce", "Production", "Services", "Distribution", "Restauration", "Santé", "Autre"],
       message: "Votre besoin", submit: "Envoyer", success: "Merci ! On vous contacte dans les 24 h.",
-      notice: "Ces informations servent seulement à vous rappeler. Elles nous parviennent par Formspree (États-Unis).",
+      notice: "Ces informations servent seulement à vous rappeler. Elles arrivent chez AAANYIM (en secours seulement, par Formspree, aux États-Unis).",
+      tooMany: "Trop d'envois depuis cette connexion. Réessayez dans quelques minutes, ou écrivez-nous sur WhatsApp.",
       privacy: "Confidentialité",
       direct: "Écrivez-nous directement", waCM: "WhatsApp Cameroun", waTG: "WhatsApp Togo", email: "E-mail"
     },
@@ -445,7 +446,7 @@ var SITE_TEXT = {
       name: "Full name", city: "City", country: "Country", countries: ["Togo", "Cameroon"],
       phone: "Phone (WhatsApp)", why: "Why do you want to join us?",
       submit: "Send", success: "Thank you! Your request has been sent.",
-      notice: "This information is only used to answer you. It reaches us through Formspree (United States)."
+      notice: "This information is only used to answer you. It reaches AAANYIM (only as a backup, through Formspree, in the United States)."
     },
     contact: {
       badge: "Contact",
@@ -458,7 +459,8 @@ var SITE_TEXT = {
       name: "Full name", email: "Email", phone: "Phone (WhatsApp)", company: "Your business name", sector: "Your activity",
       sectors: ["Retail", "Production", "Services", "Distribution", "Restaurant", "Health", "Other"],
       message: "What you need", submit: "Send", success: "Thank you! We'll contact you within 24 h.",
-      notice: "This information is only used to call you back. It reaches us through Formspree (United States).",
+      notice: "This information is only used to call you back. It reaches AAANYIM (only as a backup, through Formspree, in the United States).",
+      tooMany: "Too many sends from this connection. Try again in a few minutes, or write to us on WhatsApp.",
       privacy: "Privacy",
       direct: "Write to us directly", waCM: "WhatsApp Cameroon", waTG: "WhatsApp Togo", email: "Email"
     },

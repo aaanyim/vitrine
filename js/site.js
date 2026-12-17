@@ -591,8 +591,51 @@
     else window.open(url, "_blank", "noopener");
   }
 
-  // Contact et collaborateur : le meme envoi (Formspree). Pas parti = WhatsApp avec le message deja ecrit,
-  // jamais « envoye » a tort.
+  // Contact et collaborateur (AZ 14/12) : la demande part chez AAANYIM (POST /public/site-requests), le proprietaire
+  // la lit dans « A traiter ». Formspree ne sert qu'en secours, si le serveur ne repond pas ou refuse pour une raison
+  // technique ; rien ne part = WhatsApp avec le message deja ecrit. Jamais « envoye » a tort. Un refus du serveur
+  // (nom, numero ou e-mail) se dit avec sa phrase, dans la langue de la page.
+  var FORMSPREE = "https://formspree.io/f/mqenjvkv";
+
+  /** La demande telle que le serveur la lit : la sorte, ce que la personne a ecrit, la langue, le champ piege. */
+  function siteRequest(d) {
+    var type = d.get("type");
+    return {
+      kind: type === "Collaborateur" ? "COLLABORATEUR" : (type === "Commerce" ? "COMMERCE" : "CONTACT"),
+      name: d.get("name"), phone: d.get("phone"), email: d.get("email"), company: d.get("company"),
+      activity: d.get("sector"), city: d.get("city"), country: d.get("country"), message: d.get("message"),
+      lang: lang, website: d.get("_gotcha") || ""
+    };
+  }
+
+  /** Envoi a AAANYIM : { status, body } ; pas de reponse (coupure, delai, page bloquee) = status 0. */
+  function sendToAaanyim(payload) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    return fetch(API + "/public/site-requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, body: j }; });
+    }, function () {
+      clearTimeout(timer);
+      return { status: 0, body: null };
+    });
+  }
+
+  /** La phrase d'un refus du serveur (nom, moyen de joindre, trop d'envois) ; null = raison technique (secours). */
+  function refusalText(res) {
+    if (res.status === 429) return T("contact.tooMany");
+    var err = res.body && res.body.error;
+    if ((res.status === 400 || res.status === 422) && err && err.message) {
+      return lang === "en" && err.details && err.details.en ? err.details.en : err.message;
+    }
+    return null;
+  }
+
   function wireForm(formId, okId, fallbackText) {
     var form = document.getElementById(formId);
     if (!form) return;
@@ -601,13 +644,28 @@
       var data = new FormData(form);
       var btn = form.querySelector("button[type=submit]");
       var ok = document.getElementById(okId);
+      var err = document.getElementById("form-error");
+      if (err) err.hidden = true;
       btn.disabled = true;
-      fetch("https://formspree.io/f/mqenjvkv", { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) {
-          if (!r.ok) throw new Error(String(r.status));
-          form.reset();
-          ok.hidden = false;
-          setTimeout(function () { ok.hidden = true; }, 6000);
+      var done = function () {
+        form.reset();
+        ok.hidden = false;
+        setTimeout(function () { ok.hidden = true; }, 6000);
+      };
+      sendToAaanyim(siteRequest(data))
+        .then(function (res) {
+          if (res.status >= 200 && res.status < 300 && !(res.body && res.body.success === false)) { done(); return; }
+          var said = refusalText(res);
+          if (said) {
+            if (err) { err.textContent = said; err.hidden = false; }
+            return;
+          }
+          // Secours : le serveur ne repond pas, ou refuse pour une raison technique
+          return fetch(FORMSPREE, { method: "POST", body: data, headers: { Accept: "application/json" } })
+            .then(function (r) {
+              if (!r.ok) throw new Error(String(r.status));
+              done();
+            });
         })
         .catch(function () {
           window.location.href = "https://wa.me/" + WA.CM.num + "?text=" + encodeURIComponent(fallbackText(data));

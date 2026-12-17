@@ -296,6 +296,10 @@ section { scroll-margin-top: 80px; }
 .who-opt.is-on .who-ico { background: rgba(255,255,255,.16); color: #fff; }
 .who-opt.is-on::after { content: "✓"; position: absolute; top: 10px; right: 12px; font-size: 16px; }
 .who-opt:focus-within { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
+/* « Une autre question ? Écrivez-nous » : discret, mais un vrai bouton (sous les deux cartes, sur toute la largeur) */
+.who-other { grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: 8px 4px; border: 0; border-radius: 12px; background: none; color: var(--forest); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.who-other[aria-pressed="true"] { background: var(--forest); color: #fff; text-decoration: none; padding: 8px 14px; }
+.who-other:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
 .who-note { margin: 0; font-size: 14px; color: var(--forest); font-weight: 600; background: var(--gold-soft); padding: 10px 12px; border-radius: 12px; }
 .collab-body { max-width: 820px; }
 .collab-cta { margin-top: 18px; }

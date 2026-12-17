@@ -646,6 +646,11 @@
       var ok = document.getElementById(okId);
       var err = document.getElementById("form-error");
       if (err) err.hidden = true;
+      // Sans numero ni e-mail, personne ne peut repondre : dit tout de suite, rien ne part
+      if (!String(data.get("phone") || "").trim() && !String(data.get("email") || "").trim()) {
+        if (err) { err.textContent = T("contact.reach"); err.hidden = false; }
+        return;
+      }
       btn.disabled = true;
       var done = function () {
         form.reset();
@@ -676,27 +681,44 @@
 
   // Un seul formulaire (AZ 11/12) : « Vous etes » choisit les champs du commerce ou ceux du futur collaborateur ;
   // « Je veux devenir collaborateur » de la partie Rejoindre AAANYIM le choisit d'avance.
+  // « Une autre question ? Écrivez-nous » (AZ 17/12, 20 h 31) : sous les deux cartes, la version courte du meme
+  // formulaire (nom, numero ou e-mail, message), envoyee avec la sorte CONTACT.
   function wireWho() {
     var form = document.getElementById("contact-form");
     if (!form) return;
     var collabRadio = form.querySelector('input[name="type"][value="Collaborateur"]');
+    var contactRadio = form.querySelector('input[name="type"][value="Contact"]');
+    function mode() {
+      if (collabRadio.checked) return "collab";
+      return contactRadio && contactRadio.checked ? "contact" : "shop";
+    }
     function apply() {
-      var collab = collabRadio.checked;
+      var m = mode();
       form.querySelectorAll(".who-opt").forEach(function (l) {
         l.classList.toggle("is-on", l.querySelector("input").checked);
       });
+      form.querySelectorAll('[data-choose="contact"]').forEach(function (b) { b.setAttribute("aria-pressed", String(m === "contact")); });
       form.querySelectorAll("[data-for]").forEach(function (el) {
-        var on = el.getAttribute("data-for") === (collab ? "collab" : "shop");
+        var on = el.getAttribute("data-for") === m;
         el.hidden = !on;
         el.querySelectorAll("input, select, textarea").forEach(function (i) { i.disabled = !on; });
       });
-      document.getElementById("f-email").required = !collab;
-      document.getElementById("c-city").required = collab;
-      document.getElementById("f-subject").value = collab ? "Collaborateur" : "Contact";
+      document.getElementById("f-email").required = m === "shop";
+      document.getElementById("c-city").required = m === "collab";
+      document.getElementById("f-subject").value = m === "collab" ? "Collaborateur" : (m === "contact" ? "Question" : "Contact");
     }
     form.querySelectorAll('input[name="type"]').forEach(function (r) { r.addEventListener("change", apply); });
     document.querySelectorAll('[data-choose="collab"]').forEach(function (a) {
       a.addEventListener("click", function () { collabRadio.checked = true; apply(); });
+    });
+    document.querySelectorAll('[data-choose="contact"]').forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!contactRadio) return;
+        contactRadio.checked = true;
+        apply();
+        var name = document.getElementById("f-name");
+        if (name) name.focus();
+      });
     });
     form.addEventListener("reset", function () { setTimeout(apply, 0); });
     apply();
@@ -734,6 +756,9 @@
     wireNav();
     wireInstall();
     wireForm("contact-form", "form-success", function (d) {
+      if (d.get("type") === "Contact") {
+        return "Question — " + (d.get("name") || "") + "\n" + (d.get("message") || "");
+      }
       if (d.get("type") === "Collaborateur") {
         return "Collaborateur — " + (d.get("name") || "") + " — " + (d.get("city") || "") + ", " + (d.get("country") || "") + "\n" + (d.get("message") || "");
       }

@@ -226,6 +226,10 @@ var SITE_TEXT = {
       message: "Votre besoin", submit: "Envoyer", success: "Merci ! On vous contacte dans les 24 h.",
       notice: "Ces informations servent seulement à vous rappeler. Elles arrivent chez AAANYIM (en secours seulement, par Formspree, aux États-Unis).",
       tooMany: "Trop d'envois depuis cette connexion. Réessayez dans quelques minutes, ou écrivez-nous sur WhatsApp.",
+      other: "Une autre question ? Écrivez-nous", otherNote: "On vous répond sur WhatsApp ou par e-mail.",
+      otherMessage: "Votre question", submitOther: "Envoyer ma question",
+      reach: "Donnez votre numéro WhatsApp ou votre e-mail : sans eux, nous ne pouvons pas vous répondre.",
+      keep: "Votre demande est gardée 12 mois au plus, puis effacée.",
       privacy: "Confidentialité",
       direct: "Écrivez-nous directement", waCM: "WhatsApp Cameroun", waTG: "WhatsApp Togo", email: "E-mail"
     },
@@ -461,6 +465,10 @@ var SITE_TEXT = {
       message: "What you need", submit: "Send", success: "Thank you! We'll contact you within 24 h.",
       notice: "This information is only used to call you back. It reaches AAANYIM (only as a backup, through Formspree, in the United States).",
       tooMany: "Too many sends from this connection. Try again in a few minutes, or write to us on WhatsApp.",
+      other: "Another question? Write to us", otherNote: "We answer you on WhatsApp or by email.",
+      otherMessage: "Your question", submitOther: "Send my question",
+      reach: "Give your WhatsApp number or your email: without them, we cannot answer you.",
+      keep: "Your request is kept 12 months at most, then deleted.",
       privacy: "Privacy",
       direct: "Write to us directly", waCM: "WhatsApp Cameroon", waTG: "WhatsApp Togo", email: "Email"
     },

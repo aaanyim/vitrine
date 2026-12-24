@@ -1,0 +1,44 @@
+name: Ouvrir une page
+# Lecture seule : ouvre une page de la production comme un iPhone (WebKit) et un Android (Chromium), trois passages,
+# et dit ce qui casse (erreurs de la page, fichiers refuses, texte montre) ; captures en piece jointe. Aucun secret.
+on:
+  workflow_dispatch:
+    inputs:
+      nom:
+        description: "Nom du commerce (cherche dans la marketplace)"
+        required: false
+        default: ""
+      chemin:
+        description: "Ou le chemin de la page (ex. /mon-commerce/p/abc)"
+        required: false
+        default: ""
+      app:
+        description: "Adresse de l'application"
+        required: false
+        default: "https://app.aaanyim.net"
+permissions:
+  contents: read
+jobs:
+  ouvrir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Navigateurs
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.52.0
+          npx playwright install --with-deps webkit chromium
+      - name: Ouvrir
+        env:
+          NOM: ${{ inputs.nom }}
+          CHEMIN: ${{ inputs.chemin }}
+          APP: ${{ inputs.app }}
+        run: node scripts/ouvrir-page.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: captures/

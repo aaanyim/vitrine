@@ -389,3 +389,17 @@ section { scroll-margin-top: 80px; }
   .is-standalone .install-bar { display: none; }
   body { padding-bottom: 0; }
 }
+
+/* Occasion du jour validee par AAANYIM (AZ 25/12) : en haut du premier ecran, fermee d'un geste */
+.occasion { display: flex; align-items: flex-start; gap: 12px; max-width: 560px; margin: 0 0 18px; padding: 12px 6px 12px 12px;
+  border-radius: 16px; background: var(--gold-soft); color: var(--ink); box-shadow: var(--shadow); }
+.occasion > .ico { width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--gold); }
+.occasion > .ico svg { width: 22px; height: 22px; }
+.occasion-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.4; }
+.occasion-text strong { font-weight: 800; color: var(--forest); }
+.occasion-text span { color: var(--ink-2); overflow-wrap: anywhere; }
+.occasion-close { flex: none; width: 44px; height: 44px; margin: -4px 0; border: 0; border-radius: 12px; background: transparent;
+  color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.occasion-close:hover, .occasion-close:focus-visible { background: rgba(10, 61, 47, .08); }
+.occasion-close .ico { width: 20px; height: 20px; background: transparent; color: inherit; border-radius: 0; }
+.occasion-close .ico svg { width: 20px; height: 20px; }

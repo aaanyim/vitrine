@@ -12,7 +12,7 @@
   var INSTALL_URL = APP + "/marketplace?installer=1";
 
   var lang = "fr";
-  var live = { total: null, cities: null, shops: [], trial: null };
+  var live = { total: null, cities: null, shops: [], trial: null, occasion: { fr: null, en: null } };
 
   // ── Langue ─────────────────────────────────────────────────
   function readLang() {
@@ -77,7 +77,8 @@
     key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"/>',
     wifiOff: '<path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M22 8.8A15 15 0 0 0 11 4.9"/><path d="M12 20h.01"/>',
     tag: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
-    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>'
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>'
   };
 
   function icon(name) {
@@ -433,8 +434,39 @@
     t.textContent = live.trial ? fill(T("pricing.trialTitle"), { d: live.trial }) : T("pricing.trialTitleNoNumber");
   }
 
+  // Occasion du jour (AZ 25/12, 10 h 43 : « les vœux n'apparaissent que sur la marketplace ») : la meme que la
+  // marketplace, /public/occasions/current (le serveur ne rend qu'une occasion validee par AAANYIM, rien sinon) ;
+  // titre et message du serveur dans la langue de la page ; fermee d'un geste, gardee fermee pour cette occasion.
+  var OCCASION_CLOSED = "aaanyim-occasion-closed";
+  function occasionClosed(code) {
+    try { return !!code && localStorage.getItem(OCCASION_CLOSED) === code; } catch (e) { return false; }
+  }
+  function renderOccasion() {
+    var box = document.getElementById("occasion");
+    if (!box) return;
+    var o = live.occasion[lang] || live.occasion.fr;
+    box.textContent = "";
+    if (!o || !o.title || occasionClosed(o.code)) { box.hidden = true; return; }
+    box.appendChild(icon("calendar"));
+    var text = el("div", "occasion-text");
+    text.appendChild(el("strong", null, o.title));
+    if (o.message) text.appendChild(el("span", null, o.message));
+    box.appendChild(text);
+    var close = el("button", "occasion-close");
+    close.type = "button";
+    close.setAttribute("aria-label", T("occasion.close"));
+    close.appendChild(icon("close"));
+    close.addEventListener("click", function () {
+      try { localStorage.setItem(OCCASION_CLOSED, o.code || ""); } catch (e) { /* stockage indisponible */ }
+      box.hidden = true;
+    });
+    box.appendChild(close);
+    box.hidden = false;
+  }
+
   function renderAll() {
     applyTexts();
+    renderOccasion();
     renderBenefits();
     renderSteps("steps-android", T("install.android"));
     renderSteps("steps-iphone", T("install.iphone"));
@@ -531,6 +563,12 @@
     }).catch(function () { /* pas de reponse : rien n'est montre plutot qu'un chiffre faux */ });
 
     var country = waCountry() || "CM";
+    ["fr", "en"].forEach(function (l) {
+      getJson(API + "/public/occasions/current?country=" + country + "&lang=" + l).then(function (d) {
+        live.occasion[l] = d && d.title ? d : null;
+        renderOccasion();
+      }).catch(function () { /* pas de reponse : pas de bandeau */ });
+    });
     getJson(API + "/public/pricing?country=" + country).then(function (d) {
       var days = d && d.commission ? Number(d.commission.trialFreeDays) : NaN;
       live.trial = days > 0 ? days : null;

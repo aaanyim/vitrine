@@ -8,6 +8,7 @@ var SITE_TEXT = {
       description: "Trouvez, commandez, réservez et suivez chez les commerces près de chez vous, au Togo et au Cameroun. Aussi : l'assistant WhatsApp app.aaanyim.net/w et l'application app.aaanyim.net."
     },
     nav: { clients: "Clients", merchants: "Commerçants", activities: "Activités", pricing: "Tarifs", install: "Installer l'app", open: "Ouvrir AAANYIM", menu: "Menu" },
+    occasion: { close: "Fermer" },
     hero: {
       badge: "Togo · Cameroun",
       title1: "Les commerces près de chez vous,",
@@ -247,6 +248,7 @@ var SITE_TEXT = {
       description: "Find, order, book and track at shops near you, in Togo and Cameroon. Also: the WhatsApp assistant at app.aaanyim.net/w and the app at app.aaanyim.net."
     },
     nav: { clients: "Customers", merchants: "Merchants", activities: "Activities", pricing: "Pricing", install: "Install the app", open: "Open AAANYIM", menu: "Menu" },
+    occasion: { close: "Close" },
     hero: {
       badge: "Togo · Cameroon",
       title1: "The shops near you,",
